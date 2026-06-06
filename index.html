@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clare Cassandra | SmartPOS Exhibition</title>
+    <!-- Importing elegant serif font for headings and clean sans-serif for body -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette based on image_36f858.png */
+        :root {
+            --bg-cream: #fffaf4;
+            --peach-dark: #f28b72;
+            --peach-light: #ffb4a2;
+            --pink-soft: #ffccd5;
+            --pink-dark: #d86886;
+            --text-main: #5c4141;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Decorative Sparkles */
+        .sparkle {
+            position: absolute;
+            color: var(--peach-light);
+            font-size: 24px;
+        }
+
+        /* Navigation / Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 10%;
+            background-color: var(--white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--peach-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--peach-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 10%;
+            position: relative;
+        }
+
+        .hero-text {
+            max-width: 50%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            color: var(--peach-dark);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            color: var(--pink-dark);
+            line-height: 1.2;
+            margin: 0 0 20px 0;
+        }
+
+        h1 span {
+            color: var(--peach-dark);
+        }
+
+        .hero p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .btn {
+            background-color: var(--peach-dark);
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(242, 139, 114, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--pink-dark);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Image & Blob */
+        .hero-image-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .blob-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: var(--pink-soft);
+            /* Wavy blob shape matching the image reference */
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            z-index: 1;
+            box-shadow: 40px 20px 0px rgba(255, 180, 162, 0.4);
+        }
+
+        .hero-image-container img {
+            position: relative;
+            z-index: 2;
+            max-width: 80%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* 4-Grid Highlights Section */
+        .highlights {
+            padding: 40px 10%;
+            background-color: var(--bg-cream);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .grid-box {
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .grid-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .grid-box p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Pastel colors matching the grid in the reference image */
+        .box-1 { background-color: var(--pink-dark); }
+        .box-2 { background-color: var(--peach-light); color: var(--pink-dark); }
+        .box-3 { background-color: var(--peach-dark); }
+        .box-4 { background-color: var(--pink-soft); color: var(--pink-dark); }
+
+        /* Project Info Section */
+        .project-info {
+            padding: 60px 10%;
+            text-align: center;
+            background-color: var(--white);
+        }
+
+        .project-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+        }
+
+        .project-info p {
+            max-width: 700px;
+            margin: 0 auto 20px auto;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tech-pill {
+            background-color: var(--bg-cream);
+            border: 1px solid var(--peach-light);
+            color: var(--peach-dark);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            ✿ Clare Cassandra
+        </a>
+        <div class="nav-links">
+            <span>Project</span>
+            <span>Features</span>
+            <span>Tech Stack</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <!-- Decorative elements based on Peach Sunset theme -->
+        <div class="sparkle" style="top: 20%; left: 5%;">✦</div>
+        <div class="sparkle" style="bottom: 30%; left: 45%;">✧</div>
+        <div class="sparkle" style="top: 15%; right: 40%;">✿</div>
+
+        <div class="hero-text">
+            <div class="subtitle">Final Year Project 2026</div>
+            <h1>SmartPOS for <br><span>Satay Stalls</span></h1>
+            <p>An AI-driven Point-of-Sale system built to solve the daily challenges of micro-vendors like Adiana Sate. It replaces manual, error-prone recording methods with a simple, web-based platform designed specifically for fast-paced street food operations[cite: 1].</p>
+            <button class="btn">View Project</button>
+        </div>
+
+        <div class="hero-image-container">
+            <div class="blob-bg"></div>
+            <!-- Placeholder for your actual system screenshot or prototype image -->
+            <img src="https://via.placeholder.com/300x400/ffccd5/d86886?text=POS+Dashboard" alt="SmartPOS Dashboard Prototype">
+        </div>
+    </section>
+
+    <!-- 4-Grid Section mimicking the boxes at the bottom of image_36f858.png -->
+    <section class="highlights">
+        <div class="grid-container">
+            <div class="grid-box box-1">
+                Smart Prep<br>List
+                <p>AI predicts how many sticks to prepare based on sales data[cite: 1].</p>
+            </div>
+            <div class="grid-box box-2">
+                AI Sales<br>Summary
+                <p>Turns complex data into easy-to-read daily insights[cite: 1].</p>
+            </div>
+            <div class="grid-box box-3">
+                Combo<br>Creator
+                <p>Smart suggestions to boost your daily sales revenue[cite: 1].</p>
+            </div>
+            <div class="grid-box box-4">
+                Ask AI<br>Assistant
+                <p>Ask questions about your business in simple English[cite: 1].</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-info">
+        <h2>Built for Simple & Smart Operations</h2>
+        <p>Small food businesses usually record sales and track inventory using paper and calculators, which leads to mistakes and wasted food[cite: 1]. This system solves that problem by keeping everything organized in one place, with an ultra-simple interface that requires minimal training[cite: 1].</p>
+        <p>It also supports cashless payments via DuitNow QR to make customer checkouts faster and safer[cite: 1].</p>
+        
+        <div class="tech-stack">
+            <div class="tech-pill">Google Gemini API</div>
+            <div class="tech-pill">React & TypeScript</div>
+            <div class="tech-pill">PHP</div>
+            <div class="tech-pill">MySQL</div>
+            <div class="tech-pill">HTML / CSS / JS</div>
+        </div>
+    </section>
+
+</body>
+</html>
